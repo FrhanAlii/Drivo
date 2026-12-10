@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drivo — Appointment Setting OS for UK Driving Schools</title>
+<meta name="description" content="60-sec SMS text-back + AI appointment setting for UK driving schools. Free loss audit in 24h.">
+<meta property="og:title" content="Every Late Reply Is A £1,700 Student Going To Your Competitor.">
+<meta property="og:description" content="Google Ads • 60-Sec SMS Text-Back • AI Appointment Setting — built only for UK driving schools. Free loss audit in 24h.">
+<meta name="theme-color" content="#F2EDE3">
+<script>
+  history.scrollRestoration = 'manual';
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    history.replaceState(null, '', location.pathname + location.search);
+    addEventListener('load', () => scrollTo(0, 0));
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Gochi+Hand&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=13">
+<script type="importmap">
+{ "imports": {
+  "three": "./assets/vendor/three/three.module.js",
+  "three/addons/": "./assets/vendor/three/addons/"
+} }
+</script>
+</head>
+<body class="is-loading">
+
+<!-- ============ ATMOSPHERE (sky, sun, stars) ============ -->
+<div id="sky" aria-hidden="true"><div id="sun"></div><div id="moon"></div><div id="stars"></div><div id="horizon"></div></div>
+<canvas id="gl" aria-label="Interactive 3D Drivo learner car"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="scrim" aria-hidden="true"></div>
+
+<!-- ============ LOADER: IGNITION ============ -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="gauge">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <path id="g-track" d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="10" stroke-linecap="round"/>
+      <path id="g-fill" d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="#FF6A13" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+      <g id="g-ticks" stroke="currentColor" stroke-opacity=".4" stroke-width="2"></g>
+      <g id="g-needle"><line x1="160" y1="170" x2="160" y2="62" stroke="#0E1A2B" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="170" r="9" fill="#FF6A13"/></g>
+    </svg>
+    <div class="g-num"><span id="g-pct">0</span><small>%</small></div>
+  </div>
+  <p class="g-label">STARTING ENGINE</p>
+</div>
+
+<!-- ============ FIXED UI ============ -->
+<div class="topstrip" id="topstrip"><span>UK DRIVING SCHOOLS ONLY</span><a href="#calc" data-go>See What I'm Losing →</a><button type="button" id="strip-x" aria-label="Close banner">×</button></div>
+
+<header class="nav" id="nav">
+  <a href="#hero" class="logo" data-go aria-label="Drivo — back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>drivo</a>
+  <nav class="pill" aria-label="Sections">
+    <a href="#how" data-go>How it works</a><a href="#demo" data-go>Demo</a><a href="#pricing" data-go>Pricing</a><a href="#faq" data-go>FAQ</a>
+  </nav>
+  <a href="#audit" class="btn btn-p mag" data-go>Free Audit <span class="ar">→</span></a>
+</header>
+
+<div id="clock" aria-hidden="true"><span class="mono" id="clock-t">4:32 PM</span><small id="clock-l">Afternoon</small></div>
+<nav id="rail" aria-label="Story chapters"></nav>
+<button type="button" id="sound" aria-pressed="false" aria-label="Sound off. Click to turn on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><g id="snd-on"><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g><path id="snd-off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Sound</span></button>
+<div id="cursor" aria-hidden="true"><i></i><b>DRAG</b></div>
+<div id="hotspots" aria-hidden="false"></div>
+<div id="beep" class="hand" aria-hidden="true">beep beep!</div>
+
+<main id="content">
+
+<!-- ================== 1 · HERO · 4:32 PM ================== -->
+<section id="hero" class="sec" data-theme="day">
+  <div class="wrap hero-wrap">
+    <div class="hero-copy">
+      <p class="eyebrow rv">BUILT ONLY FOR UK DRIVING SCHOOLS</p>
+      <h1 class="h1"><span class="ln"><span>Every Late</span></span> <span class="ln"><span>Reply Is A</span></span> <span class="ln"><span><em class="circ">£1,700 Student<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M26,60 C18,26 110,8 186,10 C258,12 294,34 286,60 C278,86 196,96 124,93 C58,90 12,76 20,52 C26,36 56,26 98,20" pathLength="1"/></svg></em></span></span> <span class="ln"><span>Going To Your Competitor.</span></span></h1>
+      <p class="lead rv">Get more learners booked, even while you're on a lesson, with Google Ads, 60-second text-back and AI appointment setting.</p>
+      <div class="hero-cta rv">
+        <div><a href="#calc" class="btn btn-p btn-lg mag" data-go>See What I'm Losing <span class="ar">→</span></a><p class="reassure">Takes 47 seconds. No credit card.</p></div>
+        <div class="trust"><p>Made for independent driving schools &amp; multi-car franchises.</p></div>
+      </div>
+    </div>
+    <aside class="hero-ui">
+      <div class="notif glass" id="notif" role="status"><span class="ph-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></span><span>Missed call · Ava · <b class="mono">4:32 PM</b></span></div>
+      <p class="note hand" id="note">psst… that's £1,700 driving away ↙</p>
+      <div class="chip duty"><i class="dot go live"></i>AI FRONT DESK · ON DUTY 24/7</div>
+      <p class="hint"><i>⟷</i>Drag to spin · click to honk</p>
+    </aside>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<!-- ================== 2 · CALCULATOR · 4:40 PM ================== -->
+<section id="calc" class="sec" data-theme="day">
+  <div class="wrap calc-grid">
+    <div class="calc-l">
+      <p class="eyebrow rv"><span class="idx">01</span> FREE LOSS REPORT</p>
+      <h2 class="h2 rv" id="calc-h">What are late replies costing your school?</h2>
+      <p class="lead rv">Move the sliders. Every late reply is a learner who books the next school on Google — usually the one that answers first.</p>
+      <div class="sliders glass rv">
+        <div class="sl"><div class="sl-h"><label for="s-calls">Late replies per week</label><b class="mono" id="v-calls">15 replies</b></div><input type="range" id="s-calls" min="5" max="40" value="15"></div>
+        <div class="sl"><div class="sl-h"><label for="s-avg">Average student value (course)</label><b class="mono" id="v-avg">£1,700</b></div><input type="range" id="s-avg" min="800" max="3000" step="50" value="1700"></div>
+        <div class="sl"><div class="sl-h"><label for="s-close">How many enquiries you normally close</label><b class="mono" id="v-close">45%</b></div><input type="range" id="s-close" min="20" max="70" value="45"></div>
+        <div class="sl"><div class="sl-h"><label for="s-lost">Late replies that book elsewhere</label><b class="mono" id="v-lost">30%</b></div><input type="range" id="s-lost" min="10" max="70" step="5" value="30"></div>
+      </div>
+    </div>
+    <div class="report glass rv">
+      <div class="rp-top"><span class="mono">FREE LOSS REPORT • CONFIDENTIAL</span><span class="chip"><i class="dot go live"></i>LIVE ESTIMATE</span></div>
+      <div class="rp-body">
+        <p class="eyebrow">EXAMPLE BUSINESS</p>
+        <p class="biz">A1 Driving School — Manchester, UK</p>
+        <div class="stats3"><div><small class="mono">LATE / WK</small><b class="mono" id="r-calls">15</b></div><div><small class="mono">AVG STUDENT</small><b class="mono" id="r-avg">£1,700</b></div><div><small class="mono">CLOSE %</small><b class="mono" id="r-close">45%</b></div></div>
+        <div class="lossbox"><small class="mono">ESTIMATED MONTHLY LOSS</small><div class="big mono" id="r-monthly">£14,918</div><p class="ann">Annual: <b class="mono" id="r-annual">£179,010</b> • ~<span id="r-students">9</span> students/month recoverable</p></div>
+        <div class="brk"><div class="row"><span>Lost to a competitor</span><b class="mono" id="r-b1">£14,918</b></div><div class="bar"><i id="r-w1" style="width:30%"></i></div></div>
+        <div class="brk"><div class="row"><span>Still won, even replying late</span><b class="mono" id="r-b2">£34,808</b></div><div class="bar am"><i id="r-w2" style="width:70%"></i></div></div>
+        <p class="rp-note">That's up to ~<b id="r-extra">9</b> students/month a 60-second text-back could help you keep. An estimate from your slider values, not a promise.</p>
+        <a href="#audit" class="btn btn-p mag w100" data-go>See What I'm Losing <span class="ar">→</span></a>
+        <p class="tiny mono center">PERSONALISED LOOM AUDIT IN 24H • NO CREDIT CARD</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap calc-stage">
+    <div class="stage-cap rv">
+      <p class="hand" id="ghost-cap">2 learners a week drive to your competitor ↗</p>
+      <div class="glass strip"><p>This calculator is just the surface — get your exact numbers in a free audit</p><a href="#audit" class="btn btn-p mag" data-go>See What I'm Losing <span class="ar">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 3 · TRUSTED BY ================== -->
+<section id="trust" class="sec" data-theme="day">
+  <p class="eyebrow center rv">BUILT FOR</p>
+  <div class="marquee" aria-hidden="true"><div class="mq">
+    <span>Manual lessons</span><i></i><span>Automatic lessons</span><i></i><span>Intensive courses</span><i></i><span>Refresher lessons</span><i></i><span>Test bookings</span><i></i><span>Independent schools</span><i></i><span>Multi-car franchises</span><i></i><span>Weekend enquiries</span><i></i>
+    <span>Manual lessons</span><i></i><span>Automatic lessons</span><i></i><span>Intensive courses</span><i></i><span>Refresher lessons</span><i></i><span>Test bookings</span><i></i><span>Independent schools</span><i></i><span>Multi-car franchises</span><i></i><span>Weekend enquiries</span><i></i>
+  </div></div>
+  <p class="center"><span class="chip"><i class="dot"></i>Win more learners on the number you already have.</span></p>
+  <div class="wrap tms">
+    <p class="eyebrow center rv">WHAT SCHOOLS SAY</p>
+    <div class="tm-grid">
+      <figure class="tm tm-main glass rv"><p class="tm-price mono"><s>£35</s> → <b>£45</b> <small>an hour</small></p><blockquote>“We’re very satisfied with the service. Bookings picked up so much that we raised our price from £35 to £45 an hour.”</blockquote><figcaption>Iconic Driving School</figcaption></figure>
+      <figure class="tm glass rv"><p class="tm-head">A busier diary</p><blockquote>“The biggest change for me is the diary. More learners are booking in, and that gave me the confidence to put my prices up.”</blockquote><figcaption>Driving school owner</figcaption></figure>
+      <figure class="tm glass rv"><p class="tm-head">Charging what it’s worth</p><blockquote>“I used to think £35 was as much as I could ask. With the extra demand I now charge £45, and I’m glad I made the move.”</blockquote><figcaption>Driving school owner</figcaption></figure>
+    </div>
+    <p class="center tm-note"><span class="chip">Individual results. Yours may differ.</span></p>
+  </div>
+</section>
+
+<!-- ================== 4 · HOW IT WORKS · 4:45 → 5:30 PM (pinned drive) ================== -->
+<section id="how" class="sec pin" data-theme="day" style="--len:560vh">
+  <div class="pin-in">
+    <div class="wrap how-wrap">
+      <div class="how-head">
+        <p class="eyebrow"><span class="idx">02</span> HOW IT WORKS</p>
+        <h2 class="h2">A fuller diary, without lifting a finger.</h2>
+        <p class="lead">Your system is live within 48–72 hours, with nothing new to learn.</p>
+      </div>
+      <div class="how-panel">
+        <div class="how-count mono"><b id="how-n">01</b> / 04</div>
+        <div class="steps">
+          <article class="step glass on" data-i="0"><span class="num mono">01</span><h3>Teach Without Losing Learners</h3><p>Give your learner your full attention and still keep the next one.</p><span class="chip"><i class="dot"></i>NO LEARNER OVERLOOKED</span></article>
+          <article class="step glass" data-i="1"><span class="num mono">02</span><h3>They Hear Back Before Looking Elsewhere</h3><p>New learners feel looked after straight away, so they stop searching.</p><span class="chip"><i class="dot"></i>HEARD IN UNDER 60 SEC</span></article>
+          <article class="step glass" data-i="2"><span class="num mono">03</span><h3>They Get A Slot That Suits Them</h3><p>They get a time that works and an answer on price, so they commit.</p><span class="chip"><i class="dot"></i>FEWER DROP-OFFS</span></article>
+          <article class="step glass" data-i="3"><span class="num mono">04</span><h3>Another Paying Student</h3><p>A new student in your diary, and you can see what they're worth.</p><span class="chip"><i class="dot go"></i>DIARY FILLED</span></article>
+        </div>
+        <div class="how-bar" aria-hidden="true"><i id="how-bar"></i><span style="left:12%"></span><span style="left:38%"></span><span style="left:62%"></span><span style="left:88%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 5 · WHAT YOU GET · 6:00 PM (pinned garage) ================== -->
+<section id="get" class="sec pin" data-theme="day" style="--len:420vh">
+  <div class="pin-in">
+    <div class="wrap get-wrap">
+      <div class="get-l">
+        <p class="eyebrow"><span class="idx">03</span> WHAT YOU GET</p>
+        <h2 class="h2">Not a tool. A <em class="und">booked diary.</em></h2>
+        <p class="lead">Google Ads, instant text-back, follow-ups and weekly reports, all done for you. You keep your number and keep teaching.</p>
+        <div class="feats">
+          <article class="feat glass on" data-i="0"><span class="num mono">01 / 03</span><h3>Keep Learners From Going Elsewhere</h3><p>No more late replies: learners feel looked after in under 60 seconds and stay with you.</p><ul class="ticks"><li>Learners hear back in under 60 seconds</li><li>Win manual, auto, intensive and refresher students</li><li>Win bookings while you're off</li></ul></article>
+          <article class="feat glass" data-i="1"><span class="num mono">02 / 03</span><h3>Turn More Maybes Into Students</h3><p>Win the students other schools give up on.</p><ul class="ticks"><li>More second chances to win them</li><li>Fewer learners slip away</li><li>No pestering booked students</li></ul></article>
+          <article class="feat glass" data-i="2"><span class="num mono">03 / 03</span><h3>See What You've Earned</h3><p>Know every Monday how many students and pounds you've gained.</p><ul class="ticks"><li>Know what you've won back</li><li>Know what new students are worth</li><li>Know what learners are asking for</li></ul></article>
+        </div>
+        <p class="hint-l"><i>◉</i>Tap the glowing dots on the car</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 6 · REAL CONVERSATION · 6:45 PM (pinned, golden hour) ================== -->
+<section id="demo" class="sec pin" data-theme="day" style="--len:440vh">
+  <div class="pin-in">
+    <div class="wrap demo-wrap">
+      <div class="demo-l">
+        <p class="eyebrow"><span class="idx">04</span> SAMPLE CONVERSATION</p>
+        <h2 class="h2">See an enquiry become a booked lesson</h2>
+        <p class="lead">This is what your new front desk sounds like — while you're sitting next to a nervous learner on their third lesson.</p>
+        <ul class="ticks big"><li>Ready to take bookings in 48–72 hours</li><li>Attract learners who suit your prices and areas</li><li>Keep the number learners already know</li></ul>
+        <a href="#audit" class="btn btn-p btn-lg mag" data-go>Book My Free Audit <span class="ar">→</span></a>
+      </div>
+      <div class="demo-gap" aria-hidden="true"></div>
+      <div class="phone" id="phone">
+        <div class="ph-head"><span class="av">A1</span><div><b>A1 Driving School</b><span class="chip"><i class="dot go live"></i>AI FRONT DESK • ONLINE</span></div></div>
+        <div class="ph-body">
+          <div class="sys msg mono">● MISSED CALL — AVA • 4:32 PM</div>
+          <div class="typing msg t"><i></i><i></i><i></i></div>
+          <div class="bub out msg">Hi Ava, sorry we missed your call! Are you looking for manual or automatic lessons?<small class="mono">4:33 PM • <em>replied in 47 sec</em></small></div>
+          <div class="bub in msg">Automatic please! After school or weekends, ideally.</div>
+          <div class="typing msg t"><i></i><i></i><i></i></div>
+          <div class="bub out msg">Perfect — we have Sat 10:00 AM or Tue 4:30 PM with Sarah. First lesson half price. Which suits?<small class="mono">4:36 PM</small></div>
+          <div class="bub in msg">Saturday works!</div>
+          <div class="typing msg t"><i></i><i></i><i></i></div>
+          <div class="bub out msg">Booked ✅ Sat 10:00 AM, pickup from your address. You'll get a reminder the day before.<small class="mono">4:37 PM</small></div>
+          <div class="booked msg mono">✓ BOOKED INTO YOUR DIARY — NOBODY TOUCHED THE PHONE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 7 · PRICING · 7:30 PM ================== -->
+<section id="pricing" class="sec" data-theme="day">
+  <div class="wrap">
+    <div class="price-top">
+      <div class="price-l">
+        <p class="eyebrow rv"><span class="idx">05</span> PRICING</p>
+        <h2 class="h2 rv">Three ways to work with us. Pick your engine.</h2>
+        <p class="lead rv">Your one-off setup fee and Google ad spend are paid upfront. Our monthly fee starts only once you see results: your first booked student through us. Month-to-month, cancel anytime. Ad spend goes directly to Google, never marked up by us.</p>
+        <div class="dial rv" id="dial" role="radiogroup" aria-label="Driving mode">
+          <svg viewBox="0 0 220 130" aria-hidden="true"><path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="12" stroke-linecap="round"/><path id="dial-arc" d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#FF6A13" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="50"/><g id="dial-needle" style="transform-origin:110px 110px"><line x1="110" y1="110" x2="110" y2="38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="110" r="10" fill="#FF6A13"/></g></svg>
+          <div class="modes"><button type="button" role="radio" aria-checked="false" data-mode="0">ECO<small>Tier 1</small></button><button type="button" role="radio" aria-checked="true" class="on" data-mode="1">SPORT<small>Tier 2</small></button><button type="button" role="radio" aria-checked="false" data-mode="2">RACE<small>Tier 3</small></button></div>
+        </div>
+      </div>
+      <div class="price-gap" aria-hidden="true"></div>
+    </div>
+    <div class="plans">
+      <article class="plan glass rv" data-mode="0">
+        <div class="eng" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <p class="eyebrow">TIER 1 — ADS STARTER</p><h3>Google Ads Only</h3><p class="sub">For schools that just need the phone ringing with learners.</p>
+        <div class="price mono">£297<small> / month</small></div><p class="when mono">MONTHLY FEE STARTS AT YOUR FIRST BOOKED STUDENT</p><p class="setup mono"><b>£147</b> ONE-OFF SETUP FEE · UPFRONT</p><p class="adspend mono">+ AD SPEND · UPFRONT, DIRECT TO GOOGLE</p>
+        <ul class="ticks"><li>Full Google Ads build: search + call campaigns</li><li>"Driving lessons [your town]" keyword &amp; area targeting</li><li>Call &amp; form tracking on every click</li><li>Landing page conversion checks</li><li>Monthly report: spend, calls, cost per student</li></ul>
+        <a href="#audit" data-tier="1" data-go class="btn btn-g mag w100">Start With Ads <span class="ar">→</span></a>
+      </article>
+      <article class="plan glass pop rv" data-mode="1">
+        <span class="badge">RECOMMENDED</span><p class="pick hand">we’d start with this one ↓</p>
+        <div class="eng" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+        <p class="eyebrow">TIER 2 — ADS + AI FRONT DESK</p><h3>Google Ads + 60-Sec SMS &amp; Appointment Setting</h3><p class="sub">The full front desk: never miss another learner, never touch the phone.</p>
+        <div class="price mono">£597<small> / month</small></div><p class="when mono">MONTHLY FEE STARTS AT YOUR FIRST BOOKED STUDENT</p><p class="setup mono"><b>£297</b> ONE-OFF SETUP FEE · UPFRONT</p><p class="adspend mono">+ AD SPEND · UPFRONT, DIRECT TO GOOGLE</p>
+        <p class="eyebrow mt">EVERYTHING IN TIER 1, PLUS:</p>
+        <ul class="ticks"><li>No more late replies</li><li>Answers that suit your school</li><li>A fuller diary</li><li>More maybes turned into students</li><li>Weekly report showing what you've earned</li></ul>
+        <a href="#audit" data-tier="2" data-go class="btn btn-p mag w100">Book My Free Audit <span class="ar">→</span></a>
+      </article>
+      <article class="plan glass rv" data-mode="2">
+        <div class="eng" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <p class="eyebrow">TIER 3 — FULL GROWTH OS</p><h3>Everything + CRM &amp; AI Voice Caller</h3><p class="sub">For multi-car schools ready to scale instructors, not admin.</p>
+        <div class="price mono">£997<small> / month</small></div><p class="when mono">MONTHLY FEE STARTS AT YOUR FIRST BOOKED STUDENT</p><p class="setup mono"><b>£497</b> ONE-OFF SETUP FEE · UPFRONT</p><p class="adspend mono">+ AD SPEND · UPFRONT, DIRECT TO GOOGLE</p>
+        <p class="eyebrow mt">EVERYTHING IN TIER 2, PLUS:</p>
+        <ul class="ticks"><li>CRM pipeline — every lead tagged &amp; tracked</li><li>AI voice caller: answers &amp; books lessons 24/7</li><li>Lesson confirmations &amp; no-show reminders</li><li>Google review requests after every pass</li><li>Dedicated growth manager</li></ul>
+        <a href="#audit" data-tier="3" data-go class="btn btn-g mag w100">Install My Growth OS <span class="ar">→</span></a>
+      </article>
+    </div>
+    <div class="guarantee glass rv"><span class="gk">✓</span><div><b>10 more students in your first 60 days — or we waive our monthly fee until you do.</b><span>The one-off setup fee and your Google ad spend are separate and paid upfront.</span></div></div>
+  </div>
+</section>
+
+<!-- ================== 8 · FREE TEST DRIVE · 8:00 PM (dusk) ================== -->
+<section id="free" class="sec" data-theme="night">
+  <div class="wrap free-grid">
+    <div class="free-gap" aria-hidden="true"></div>
+    <div class="free-r">
+      <p class="eyebrow rv"><span class="idx">06</span> WHAT’S INCLUDED</p>
+      <h2 class="h2 rv">The full build — included in Tier 2 and Tier 3.</h2>
+      <p class="lead rv">You pay the setup fee and ad budget upfront. We install the whole system, and our monthly fee starts at your first booked student.</p>
+      <div class="receipt glass rv" id="receipt">
+        <div class="vrow"><div class="t"><span class="ck">✓</span><b>Done-For-You Build</b></div><p>Start booking learners with no setup work.</p></div>
+        <div class="vrow"><div class="t"><span class="ck">✓</span><b>Custom Driving-School Scripts</b></div><p>Give every learner the right answer fast.</p></div>
+        <div class="vrow"><div class="t"><span class="ck">✓</span><b>Done-For-You Follow-Ups</b></div><p>Stop warm enquiries slipping away.</p></div>
+        <div class="vrow"><div class="t"><span class="ck">✓</span><b>Weekly Profit Report</b></div><p>See the money you've won back.</p></div>
+        <div class="vtotal"><div><p class="eyebrow">INCLUDED IN</p><div class="tt mono">Tier 2 &amp; 3</div></div><span class="stamp mono">INCLUDED</span></div>
+      </div>
+      <div class="rv"><a href="#audit" class="btn btn-p btn-lg mag" data-go>See What I'm Losing <span class="ar">→</span></a><p class="tiny mono">SETUP FEE + AD SPEND UPFRONT • NO LOCK-IN • 48–72H INSTALL</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 9 · WHO IT'S FOR · 8:15 PM ================== -->
+<section id="fit" class="sec" data-theme="night">
+  <div class="wrap fit">
+    <article class="sign yes rv"><div class="sign-h"><span>THIS WAY ✓</span></div><h3>This is for you if:</h3>
+      <ul><li>You teach 20+ hours a week and send 10+ late replies a week</li><li>You have instructors with diary space to fill</li><li>You want evening &amp; weekend enquiries booked even while you teach</li><li>You want to grow to another car or instructor</li></ul></article>
+    <article class="sign no rv"><div class="sign-h"><span>NO ENTRY ✕</span></div><h3>This is NOT for you if:</h3>
+      <ul><li>You're doing it part-time, less than 20 hours a week</li><li>You're fully booked for months — no space to fill</li><li>You want cheap leads, not a booked diary</li><li>You want to handle the initial conversation with students yourself</li></ul></article>
+  </div>
+  <div class="fit-gap" aria-hidden="true"></div>
+</section>
+
+<!-- ================== 10 · FAQ · 8:30 PM ================== -->
+<section id="faq" class="sec" data-theme="night">
+  <div class="wrap faq-grid">
+    <div class="faq-l"><p class="eyebrow rv"><span class="idx">07</span> QUICK ANSWERS</p><h2 class="h2 rv">FAQs.</h2><p class="lead rv">Questions driving schools always ask.</p></div>
+    <div class="faq rv" id="faq-list">
+      <details open><summary>What happens on the audit?</summary><div class="ans"><p>We look at your school, estimate how many late replies you're sending based on your area, and show you the maths. Then we map exactly how we'd install the Appointment Setting OS on your number. 15 minutes, no pitch deck.</p></div></details>
+      <details><summary>What do I pay, and when?</summary><div class="ans"><p>Upfront: a one-off setup fee (£147 for Tier 1, £297 for Tier 2, £497 for Tier 3) and your Google ad spend, which you pay directly to Google. Our monthly fee (£297, £597 or £997) is only due once you see results: your first booked student through us.</p></div></details>
+      <details><summary>Do I need to change my phone system?</summary><div class="ans"><p>No. We install our Appointment Setting OS directly on your existing business number. Your instructors keep using what they already use. We build and install everything for you in 48–72 hours — done for you.</p></div></details>
+      <details><summary>Will it sound like a robot?</summary><div class="ans"><p>No. We write custom scripts for driving school enquiries — manual or automatic, intensive courses, refresher lessons, test bookings. It texts like a fast, professional scheduler. If they don't reply, we follow up by text, and on Tier 3 our AI voice caller can ring them. It feels like you, just faster.</p></div></details>
+      <details><summary>What if I don't get 10 more students in 60 days?</summary><div class="ans"><p>Then we waive our monthly fee until you do. We count students booked through our ads, texts and follow-ups, and you can see them in your report. The one-off setup fee and your Google ad spend are separate and paid upfront.</p></div></details>
+      <details><summary>What about VAT, refunds and ad budget?</summary><div class="ans"><p>Before you pay anything, we confirm in writing whether VAT applies, the refund terms for your setup fee and the ad budget we suggest for your area.</p></div></details>
+      <details><summary>How fast can we go live?</summary><div class="ans"><p>We build and install your Appointment Setting OS in 48–72 hours — done for you. You give us your number and calendar link, we handle scripts, follow-ups, booking logic and reporting.</p></div></details>
+      <details><summary>Is this cold texting?</summary><div class="ans"><p>No. We only text people who have just contacted your school — they filled in your form, or they called and you missed them. They get a message within 60 seconds, and every message includes opt-out. This is you replying to the enquiry they just made.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 11 · FORM · 8:55 PM ================== -->
+<section id="audit" class="sec" data-theme="night">
+  <div class="wrap audit-grid">
+    <div class="form-card glass rv">
+      <div id="formwrap">
+        <p class="eyebrow"><span class="idx">08</span> GOT 15 MINUTES?</p>
+        <h2 class="h2">Get Your Free Loss Report</h2>
+        <p class="lead">Leave a 15-minute call knowing how many students you're losing and how to win them back.</p>
+        <form id="form" novalidate>
+          <div class="fgrid">
+            <div class="field full"><label for="f-biz">Business Name *</label><input id="f-biz" required placeholder="A1 Driving School — Manchester" autocomplete="organization"><span class="em">Please enter your business name.</span></div>
+            <div class="field"><label for="f-email">Email *</label><input id="f-email" type="email" required placeholder="you@drivingschool.co.uk" autocomplete="email"><span class="em">Please enter a valid email.</span></div>
+            <div class="field"><label for="f-phone">Phone *</label><input id="f-phone" type="tel" required placeholder="07XXX XXXXXX" autocomplete="tel"><span class="em">Please enter your phone number.</span></div>
+            <div class="field full"><label for="f-need">What do you need?</label><select id="f-need"><option value="">Select...</option><option value="1">Tier 1 — Google Ads only (£147 setup)</option><option value="2">Tier 2 — Google Ads + 60-Sec SMS &amp; Appointment Setting (£297 setup)</option><option value="3">Tier 3 — Full Growth OS (CRM + AI Voice Caller) (£497 setup)</option><option value="4">Not sure yet — show me the maths</option></select></div>
+            <div class="field full"><label for="f-site">Website or Google Business Link *</label><input id="f-site" required placeholder="https://... or Google Business link"><span class="em">Please add your website or Google Business link.</span></div>
+          </div>
+          <input type="text" name="_honey" id="f-honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="consent">By sending this you agree we may email, call or text you about your enquiry. See our <a href="privacy.html">privacy policy</a>.</p>
+          <p class="senderr" id="senderr" role="alert" hidden>Sorry, that didn't send. Please try again, or email <a href="mailto:contact@vorqen.pro">contact@vorqen.pro</a>.</p>
+          <button class="btn btn-p btn-lg mag w100" type="submit" id="f-send">Request My Free Audit <span class="ar">→</span></button>
+          <p class="tiny mono center">WE BUILD AND INSTALL YOUR APPOINTMENT SETTING OS IN 48–72 HOURS — DONE FOR YOU. NO CREDIT CARD.</p>
+        </form>
+      </div>
+      <div class="success" id="success" hidden>
+        <div class="big-ck">✓</div>
+        <h2 class="h2">Request received!</h2>
+        <p class="lead">We'll email you to arrange your 15-minute call, and send your Loom video within 24 hours showing what you're losing.</p>
+      </div>
+    </div>
+    <div class="walk">
+      <div class="walk-gap" aria-hidden="true"></div>
+      <div class="glass walk-card rv"><p class="eyebrow">WHAT YOU'LL WALK AWAY WITH</p>
+        <p>Walk away knowing what late replies cost you and how to get those students back.</p>
+        <ul class="ticks"><li>15 minutes — no pitch deck</li><li>Personalised Loom video in 24h</li><li>No monthly fee until your first booked student</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 12 · FOOTER · 9:00 PM ================== -->
+<footer id="foot" class="sec" data-theme="night">
+  <div class="wrap">
+    <div class="f-cta"><div><p class="eyebrow">GOT A DIARY TO FILL?</p><h2 class="h2">Let's fill your diary.</h2></div><div class="f-btns"><a href="#audit" class="btn btn-p btn-lg mag" data-go>See What I'm Losing <span class="ar">→</span></a><a href="mailto:contact@vorqen.pro" class="btn btn-g btn-lg">contact@vorqen.pro</a></div></div>
+    <div class="f-cols">
+      <div><a href="#hero" class="logo" data-go><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>drivo</a><p class="eyebrow mt">DRIVING SCHOOLS UK</p><p>More booked students for UK driving schools, while you teach.</p></div>
+      <div><h5>FUNNEL</h5><a href="#calc" data-go>Loss Calculator</a><a href="#pricing" data-go>Pricing</a><a href="#audit" data-go>Free Audit</a></div>
+      <div><h5>SERVICE TIERS</h5><a href="#pricing" data-go>Google Ads Only</a><a href="#pricing" data-go>Ads + 60-Sec SMS &amp; Appointments</a><a href="#pricing" data-go>Full Growth OS — CRM + AI Caller</a></div>
+      <div><h5>CONTACT</h5><a href="mailto:contact@vorqen.pro">contact@vorqen.pro</a><a href="#audit" data-go>Book a 15-min call</a><span>Manchester, United Kingdom</span></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Drivo</div>
+    <div class="f-bot"><span>© 2026 Drivo — Built only for UK driving schools. All rights reserved.</span><span class="hand">Made with ♥ in the UK</span><span class="mono">DRIVO • DRIVING SCHOOLS UK</span></div>
+    <p class="credit legal"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></p>
+    <p class="credit">3D model: “Drivo” is based on “Porsche Macan - Kaban” by <a href="https://sketchfab.com/animanyarty" rel="noopener">animanyarty</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Modified: re-coloured, re-branded, simplified.</p>
+  </div>
+</footer>
+</main>
+
+<div class="mbar" id="mbar"><a href="#calc" class="btn btn-p w100" data-go>See What I'm Losing <span class="ar">→</span></a></div>
+<div class="toast" id="toast" role="status">Request sent. We'll email you soon.</div>
+
+<script type="module" src="assets/js/app.js?v=10"></script>
+</body>
+</html>
